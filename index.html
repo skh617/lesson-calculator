@@ -5,23 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>教师课时统计工具</title>
 <style>
-body{font-family:Arial,Helvetica,sans-serif;background:#f3f6fb;margin:0;padding:20px}
-.container{max-width:820px;margin:auto;background:white;padding:22px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
-h1{text-align:center;margin-bottom:14px}
-.section{margin-top:22px}
-.section h2{font-size:18px;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:6px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.schedule{display:grid;grid-template-columns:160px repeat(7,1fr);gap:6px;align-items:center}
-.day{font-size:13px;text-align:center;color:#555;font-weight:bold}
-.rowtitle{font-size:13px;font-weight:bold}
-input{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;font-size:14px;text-align:center}
+body{font-family:Arial,Helvetica,sans-serif;background:#f3f6fb;margin:0;padding:12px}
+.container{max-width:900px;margin:auto;background:white;padding:16px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+h1{text-align:center;margin-bottom:10px;font-size:22px}
+.section{margin-top:20px}
+.section h2{font-size:16px;margin-bottom:8px;border-bottom:1px solid #eee;padding-bottom:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:700px){.grid4{grid-template-columns:repeat(2,1fr)}}
+label{font-size:13px;color:#555}
+input{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;font-size:14px;text-align:center;box-sizing:border-box}
 input[type=number]{appearance:textfield}
 .grey{background:#f1f3f6;color:#999}
 button{padding:14px;border:none;border-radius:10px;background:#2563eb;color:white;font-size:16px;cursor:pointer;width:100%}
 .result{margin-top:20px;background:#f7f9fc;border-radius:10px;padding:16px;white-space:pre-line;font-size:15px;line-height:1.6}
 .small{font-size:12px;color:#888}
 .test{margin-top:10px;font-size:12px;color:#666}
-.actions{margin-top:26px}
+.actions{margin-top:22px}
+.tableWrap{overflow-x:auto}
+.schedule{display:grid;grid-template-columns:140px repeat(7,70px);gap:6px;align-items:center;min-width:630px}
+.day{font-size:13px;text-align:center;color:#555;font-weight:bold}
+.rowtitle{font-size:13px;font-weight:bold}
+@media (max-width:700px){.schedule{grid-template-columns:120px repeat(7,60px);min-width:540px}.day{font-size:12px}.rowtitle{font-size:12px}}
 </style>
 </head>
 <body>
@@ -31,101 +35,49 @@ button{padding:14px;border:none;border-radius:10px;background:#2563eb;color:whit
 <div class="section">
 <h2>① 课时费设置（可修改）</h2>
 <div class="grid4">
-<div>
-<label>周一至周五（早读）</label>
-<input id="price_morning" type="number" value="10" min="0" step="1">
-</div>
-<div>
-<label>周一至周五（白天）</label>
-<input id="price_day" type="number" value="20" min="0" step="1">
-</div>
-<div>
-<label>周一至周五（晚自习）</label>
-<input id="price_night" type="number" value="30" min="0" step="1">
-</div>
-<div>
-<label>周六日</label>
-<input id="price_weekend" type="number" value="40" min="0" step="1">
-</div>
+<div><label>周一至周五（早读）</label><input id="price_morning" type="number" value="10"></div>
+<div><label>周一至周五（白天）</label><input id="price_day" type="number" value="20"></div>
+<div><label>周一至周五（晚自习）</label><input id="price_night" type="number" value="30"></div>
+<div><label>周六日</label><input id="price_weekend" type="number" value="40"></div>
 </div>
 </div>
 
 <div class="section">
 <h2>② 每天课时数（课表形式填写）</h2>
-
+<div class="tableWrap">
 <div class="schedule small">
 <div></div>
-<div class="day">周一</div>
-<div class="day">周二</div>
-<div class="day">周三</div>
-<div class="day">周四</div>
-<div class="day">周五</div>
-<div class="day">周六</div>
-<div class="day">周日</div>
+<div class="day">周一</div><div class="day">周二</div><div class="day">周三</div><div class="day">周四</div><div class="day">周五</div><div class="day">周六</div><div class="day">周日</div>
 
 <div class="rowtitle">周一至周五（早读）</div>
-<input id="m1" type="number" min="0" step="1">
-<input id="m2" type="number" min="0" step="1">
-<input id="m3" type="number" min="0" step="1">
-<input id="m4" type="number" min="0" step="1">
-<input id="m5" type="number" min="0" step="1">
-<input id="m6" class="grey" disabled>
-<input id="m7" class="grey" disabled>
+<input id="m1" type="number"><input id="m2" type="number"><input id="m3" type="number"><input id="m4" type="number"><input id="m5" type="number" value="1"><input id="m6" class="grey" disabled><input id="m7" class="grey" disabled>
 
 <div class="rowtitle">周一至周五（白天）</div>
-<input id="d1" type="number" value="2" min="0" step="1">
-<input id="d2" type="number" value="2" min="0" step="1">
-<input id="d3" type="number" value="2" min="0" step="1">
-<input id="d4" type="number" value="2" min="0" step="1">
-<input id="d5" type="number" value="2" min="0" step="1">
-<input id="d6" class="grey" disabled>
-<input id="d7" class="grey" disabled>
+<input id="d1" type="number" value="2"><input id="d2" type="number" value="2"><input id="d3" type="number" value="2"><input id="d4" type="number" value="2"><input id="d5" type="number" value="2"><input id="d6" class="grey" disabled><input id="d7" class="grey" disabled>
 
 <div class="rowtitle">周一至周五（晚自习）</div>
-<input id="n1" type="number" min="0" step="1">
-<input id="n2" type="number" min="0" step="1">
-<input id="n3" type="number" min="0" step="1">
-<input id="n4" type="number" min="0" step="1">
-<input id="n5" type="number" min="0" step="1">
-<input id="n6" class="grey" disabled>
-<input id="n7" class="grey" disabled>
+<input id="n1" type="number"><input id="n2" type="number"><input id="n3" type="number" value="2"><input id="n4" type="number" value="2"><input id="n5" type="number"><input id="n6" class="grey" disabled><input id="n7" class="grey" disabled>
 
 <div class="rowtitle">周六日</div>
-<input id="w1" class="grey" disabled>
-<input id="w2" class="grey" disabled>
-<input id="w3" class="grey" disabled>
-<input id="w4" class="grey" disabled>
-<input id="w5" class="grey" disabled>
-<input id="w6" type="number" value="4" min="0" step="1">
-<input id="w7" type="number" value="4" min="0" step="1">
+<input id="w1" class="grey" disabled><input id="w2" class="grey" disabled><input id="w3" class="grey" disabled><input id="w4" class="grey" disabled><input id="w5" class="grey" disabled><input id="w6" type="number" value="4"><input id="w7" type="number" value="4">
 
+</div>
 </div>
 </div>
 
 <div class="section">
 <h2>③ 规则描述</h2>
 <div class="grid4">
-<div>
-<label>周一至周五（早读）</label>
-<input id="rule_morning" placeholder="例如 3整周+周四+周五">
-</div>
-<div>
-<label>周一至周五（白天）</label>
-<input id="rule_day" placeholder="例如 3整周+1周四-1周二">
-</div>
-<div>
-<label>周一至周五（晚自习）</label>
-<input id="rule_night" placeholder="例如 3整周+周四-周二-周五">
-</div>
-<div>
-<label>周六日</label>
-<input id="rule_weekend" placeholder="例如 3整周+周日">
-</div>
+<div><label>周一至周五（早读）</label><input id="rule_morning" value="3整周+1周四+1周五+1周日"></div>
+<div><label>周一至周五（白天）</label><input id="rule_day" value="3整周+1周四-1周二"></div>
+<div><label>周一至周五（晚自习）</label><input id="rule_night" value="3整周+1周四-1周二-1周五"></div>
+<div><label>周六日</label><input id="rule_weekend" value="3整周+1周日"></div>
 </div>
 </div>
 
 <div class="actions">
 <button onclick="calc()">计算课时费</button>
+<button onclick="copyResult()" style="margin-top:10px;background:#16a34a">一键复制结果</button>
 </div>
 
 <div class="result" id="result"></div>
@@ -140,22 +92,17 @@ const weekdayMap={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':7}
 
 function parseRule(rule){
 rule=(rule||"").replace(/\s/g,'')
-
 let w=rule.match(/(\d+)整周/)
 let weeks=w?Number(w[1]):0
-
 let days={1:0,2:0,3:0,4:0,5:0,6:0,7:0}
-
 let regex=/([+-]?)(\d*)周([一二三四五六日])/g
 let m
-
 while((m=regex.exec(rule))!==null){
 let sign=m[1]==='-'?-1:1
 let count=m[2]?Number(m[2]):1
 let d=weekdayMap[m[3]]
 if(d){days[d]+=sign*count}
 }
-
 return{weeks,days}
 }
 
@@ -169,15 +116,11 @@ function calcType(rule,table,price){
 let r=parseRule(rule)
 let weekSum=table.reduce((a,b)=>a+b,0)
 let lessons=r.weeks*weekSum
-
 for(let i=1;i<=7;i++){
-if(r.days[i]!==0){
-lessons+=r.days[i]*table[i-1]
+if(r.days[i]!==0){lessons+=r.days[i]*table[i-1]}
 }
-}
-
 let money=lessons*price
-return{lessons:lessons,money:money}
+return{lessons,money}
 }
 
 function calc(){
@@ -185,48 +128,53 @@ let morning=calcType(t('rule_morning'),row('m'),v('price_morning'))
 let day=calcType(t('rule_day'),row('d'),v('price_day'))
 let night=calcType(t('rule_night'),row('n'),v('price_night'))
 let weekend=calcType(t('rule_weekend'),row('w'),v('price_weekend'))
-
 let totalMoney=morning.money+day.money+night.money+weekend.money
 
 let text=`课时统计结果
 
-周一至周五（早读）
-课时数：${morning.lessons}
-课时费：${morning.money} 元
+周一至周五（早读）\n课时数：${morning.lessons}\n课时费：${morning.money} 元
 
-周一至周五（白天）
-课时数：${day.lessons}
-课时费：${day.money} 元
+周一至周五（白天）\n课时数：${day.lessons}\n课时费：${day.money} 元
 
-周一至周五（晚自习）
-课时数：${night.lessons}
-课时费：${night.money} 元
+周一至周五（晚自习）\n课时数：${night.lessons}\n课时费：${night.money} 元
 
-周六日
-课时数：${weekend.lessons}
-课时费：${weekend.money} 元
+周六日\n课时数：${weekend.lessons}\n课时费：${weekend.money} 元
 
----------------------
-总课时费：${totalMoney} 元`
+---------------------\n总课时费：${totalMoney} 元`
 
- document.getElementById('result').innerText=text
+document.getElementById('result').innerText=text
 }
 
-/* 测试用例 */
+function copyResult(){
+let text=document.getElementById('result').innerText
+if(!text){alert('请先计算课时费');return}
+
+navigator.clipboard.writeText(text).then(()=>{
+alert('结果已复制，可以直接粘贴到微信或Excel')
+}).catch(()=>{
+let textarea=document.createElement('textarea')
+textarea.value=text
+
+document.body.appendChild(textarea)
+textarea.select()
+document.execCommand('copy')
+
+document.body.removeChild(textarea)
+alert('结果已复制')
+})
+}
+
 function runTests(){
 let table=[2,2,2,2,2,0,0]
 let price=20
-
 let t1=calcType("3整周+1周四",table,price)
 let t2=calcType("3整周+2周四",table,price)
 let t3=calcType("3整周+1周四-1周二",table,price)
 let t4=calcType("2整周+周一+周五",table,price)
 
-let out=`测试用例:\n
-3整周+1周四 → 课时 ${t1.lessons} (期望32)\n3整周+2周四 → 课时 ${t2.lessons} (期望34)\n3整周+1周四-1周二 → 课时 ${t3.lessons} (期望30)\n2整周+周一+周五 → 课时 ${t4.lessons} (期望24)`
+let out=`测试用例:\n\n3整周+1周四 → 课时 ${t1.lessons} (期望32)\n3整周+2周四 → 课时 ${t2.lessons} (期望34)\n3整周+1周四-1周二 → 课时 ${t3.lessons} (期望30)\n2整周+周一+周五 → 课时 ${t4.lessons} (期望24)`
 
 console.log(out)
-
 document.getElementById('tests').innerText=out
 }
 
